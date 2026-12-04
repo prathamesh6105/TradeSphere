@@ -6,7 +6,7 @@ import Dashboard from "./Dashboard";
 import TopBar from "./TopBar";
 
 const Home = () => {
-  const [cookies, removeCookie] = useCookies(["token"]);
+  const [cookies, , removeCookie] = useCookies(["token"]);
   const [username, setUsername] = useState("");
 
   useEffect(() => {
@@ -26,13 +26,11 @@ const Home = () => {
         if (status) {
           setUsername(user);
         } else {
-          removeCookie("token");
+          removeCookie("token", { path: "/" });
           window.location.href = "http://localhost:3001/login";
         }
       } catch (error) {
         console.error("Verification error:", error);
-        removeCookie("token");
-        window.location.href = "http://localhost:3001/login";
       }
     };
 

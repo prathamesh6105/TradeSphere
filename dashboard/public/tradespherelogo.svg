@@ -1,0 +1,42 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="240"
+     height="60"
+     viewBox="0 0 240 60"
+     fill="none">
+
+  <defs>
+    <linearGradient id="tradeGradient" x1="5" y1="5" x2="48" y2="48">
+      <stop offset="0%" stop-color="#16B981"/>
+      <stop offset="100%" stop-color="#0D8B70"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Logo Icon -->
+  <circle cx="29" cy="30" r="24"
+          stroke="#173B65" stroke-width="3"/>
+
+  <path d="M12 34 L22 25 L29 31 L43 16"
+        stroke="url(#tradeGradient)"
+        stroke-width="3.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <path d="M34 16 H43 V25"
+        stroke="#16B981"
+        stroke-width="3.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <circle cx="22" cy="25" r="2.5" fill="#16B981"/>
+  <circle cx="29" cy="31" r="2.5" fill="#16B981"/>
+
+  <!-- Brand Name -->
+  <text x="63" y="37"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="25"
+        font-weight="700"
+        letter-spacing="-0.8"
+        fill="#173B65">Trade<tspan fill="#16B981">Sphere</tspan></text>
+
+</svg>

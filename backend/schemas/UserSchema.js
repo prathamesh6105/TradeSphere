@@ -15,6 +15,22 @@ const UserSchema = new Schema({
     type: String,
     required: [true, "Your password is required"],
   },
+  balance: {
+    type: Number,
+    default: 500, // Signup par ₹500 bonus
+  },
+  usedMargin: {
+    type: Number,
+    default: 0,
+  },
+  transactions: [
+    {
+      type: { type: String }, // "BONUS", "DEPOSIT", "WITHDRAW", "BUY", "SELL"
+      amount: Number,
+      description: String,
+      date: { type: Date, default: Date.now },
+    },
+  ],
   createdAt: {
     type: Date,
     default: new Date(),
@@ -22,7 +38,9 @@ const UserSchema = new Schema({
 });
 
 UserSchema.pre("save", async function () {
-  this.password = await bcrypt.hash(this.password, 12);
+  if (this.isModified("password")) {
+    this.password = await bcrypt.hash(this.password, 12);
+  }
 });
 
 module.exports = { UserSchema };

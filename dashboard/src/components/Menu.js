@@ -2,10 +2,10 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCookies } from "react-cookie";
 
-const Menu = () => {
+const Menu = ({ username }) => {
   const [selectedMenu, setSelectedMenu] = useState(0);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
-  const [, removeCookie] = useCookies(["token"]);
+  const [, , removeCookie] = useCookies(["token"]);
 
   const handleMenuClick = (index) => {
     setSelectedMenu(index);
@@ -25,7 +25,7 @@ const Menu = () => {
 
   return (
     <div className="menu-container">
-      <img src="logo.png" style={{ width: "50px" }} alt="logo" />
+      <img src="tradespherelogo.svg" style={{ width: "135px" }} alt="TradeSphere Logo" />
       <div className="menus">
         <ul>
           <li>
@@ -96,9 +96,17 @@ const Menu = () => {
           </li>
         </ul>
         <hr />
-        <div className="profile" onClick={handleProfileClick} title="Click to Logout">
-          <div className="avatar">ZU</div>
-          <p className="username">USERID</p>
+        <div
+          className="profile"
+          onClick={handleProfileClick}
+          title="Click to Logout"
+        >
+          <div className="avatar">
+            {username ? username.slice(0, 2).toUpperCase() : "ZU"}
+          </div>
+          <p className="username">
+            {username ? username.toUpperCase() : "USERID"}
+          </p>
         </div>
 
         {isProfileDropdownOpen && (
@@ -117,7 +125,14 @@ const Menu = () => {
             }}
             onClick={handleLogout}
           >
-            <p style={{ margin: 0, color: "#df4949", fontWeight: 500, fontSize: "0.85rem" }}>
+            <p
+              style={{
+                margin: 0,
+                color: "#df4949",
+                fontWeight: 500,
+                fontSize: "0.85rem",
+              }}
+            >
               Logout
             </p>
           </div>

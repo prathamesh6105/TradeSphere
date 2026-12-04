@@ -1,35 +1,46 @@
 import React, { useState, useContext } from "react";
-import { Link } from "react-router-dom";
-
 import axios from "axios";
 
 import GeneralContext from "./GeneralContext";
-
 import "./BuyActionWindow.css";
 
 const SellActionWindow = ({ uid }) => {
   const [stockQuantity, setStockQuantity] = useState(1);
   const [stockPrice, setStockPrice] = useState(0.0);
-
   const generalContext = useContext(GeneralContext);
 
-  const handleSellClick = () => {
-    axios.post("http://localhost:3002/newOrder", {
-      name: uid,
-      qty: stockQuantity,
-      price: stockPrice,
-      mode: "SELL",
-    });
+  const handleSellClick = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await axios.post(
+        "http://localhost:3002/newOrder",
+        {
+          name: uid,
+          qty: Number(stockQuantity),
+          price: Number(stockPrice),
+          mode: "SELL",
+        },
+        { withCredentials: true }
+      );
 
-    generalContext.closeSellWindow();
+      if (!res.data.success) {
+        alert(res.data.message);
+        return;
+      }
+
+      generalContext.closeSellWindow();
+    } catch (err) {
+      alert("Sell order failed.");
+    }
   };
 
-  const handleCancelClick = () => {
+  const handleCancelClick = (e) => {
+    e.preventDefault();
     generalContext.closeSellWindow();
   };
 
   return (
-    <div className="container" id="sell-window" draggable="true">
+    <div className="container" id="buy-window" draggable="true">
       <div className="regular-order">
         <div className="inputs">
           <fieldset>
@@ -38,6 +49,7 @@ const SellActionWindow = ({ uid }) => {
               type="number"
               name="qty"
               id="qty"
+              min="1"
               onChange={(e) => setStockQuantity(e.target.value)}
               value={stockQuantity}
             />
@@ -57,14 +69,29 @@ const SellActionWindow = ({ uid }) => {
       </div>
 
       <div className="buttons">
-        <span>Margin required ₹140.65</span>
+        <span>Margin credit ₹{(stockQuantity * stockPrice).toFixed(2)}</span>
         <div>
-          <Link to="" className="btn btn-red" onClick={handleSellClick}>
+          <button
+            type="button"
+            className="btn"
+            style={{
+              backgroundColor: "#ff5722",
+              color: "#fff",
+              border: "none",
+              cursor: "pointer",
+            }}
+            onClick={handleSellClick}
+          >
             Sell
-          </Link>
-          <Link to="" className="btn btn-grey" onClick={handleCancelClick}>
+          </button>
+          <button
+            type="button"
+            className="btn btn-grey"
+            style={{ border: "none", cursor: "pointer" }}
+            onClick={handleCancelClick}
+          >
             Cancel
-          </Link>
+          </button>
         </div>
       </div>
     </div>

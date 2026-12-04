@@ -1,30 +1,41 @@
 import React, { useState, useContext } from "react";
-import { Link } from "react-router-dom";
-
 import axios from "axios";
 
 import GeneralContext from "./GeneralContext";
-
 import "./BuyActionWindow.css";
 
 const BuyActionWindow = ({ uid }) => {
   const [stockQuantity, setStockQuantity] = useState(1);
   const [stockPrice, setStockPrice] = useState(0.0);
-
   const generalContext = useContext(GeneralContext);
 
-  const handleBuyClick = () => {
-    axios.post("http://localhost:3002/newOrder", {
-      name: uid,
-      qty: stockQuantity,
-      price: stockPrice,
-      mode: "BUY",
-    });
+  const handleBuyClick = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await axios.post(
+        "http://localhost:3002/newOrder",
+        {
+          name: uid,
+          qty: Number(stockQuantity),
+          price: Number(stockPrice),
+          mode: "BUY",
+        },
+        { withCredentials: true }
+      );
 
-    generalContext.closeBuyWindow();
+      if (!res.data.success) {
+        alert(res.data.message);
+        return;
+      }
+
+      generalContext.closeBuyWindow();
+    } catch (err) {
+      alert("Order failed. Please check login or funds.");
+    }
   };
 
-  const handleCancelClick = () => {
+  const handleCancelClick = (e) => {
+    e.preventDefault();
     generalContext.closeBuyWindow();
   };
 
@@ -38,6 +49,7 @@ const BuyActionWindow = ({ uid }) => {
               type="number"
               name="qty"
               id="qty"
+              min="1"
               onChange={(e) => setStockQuantity(e.target.value)}
               value={stockQuantity}
             />
@@ -57,18 +69,28 @@ const BuyActionWindow = ({ uid }) => {
       </div>
 
       <div className="buttons">
-        <span>Margin required ₹140.65</span>
+        <span>Margin required ₹{(stockQuantity * stockPrice).toFixed(2)}</span>
         <div>
-          <Link to="" className="btn btn-blue" onClick={handleBuyClick}>
+          <button
+            type="button"
+            className="btn btn-blue"
+            style={{ border: "none", cursor: "pointer" }}
+            onClick={handleBuyClick}
+          >
             Buy
-          </Link>
-          <Link to="" className="btn btn-grey" onClick={handleCancelClick}>
+          </button>
+          <button
+            type="button"
+            className="btn btn-grey"
+            style={{ border: "none", cursor: "pointer" }}
+            onClick={handleCancelClick}
+          >
             Cancel
-          </Link>
+          </button>
         </div>
       </div>
     </div>
   );
 };
 
-export default BuyActionWindow; 
+export default BuyActionWindow;
