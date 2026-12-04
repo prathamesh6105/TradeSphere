@@ -54,10 +54,12 @@ module.exports.Login = async (req, res, next) => {
     }
     const token = createSecretToken(user._id);
     res.cookie("token", token, {
-      withCredentials: true,
-      httpOnly: false,
-      path: "/",
-    });
+  withCredentials: true,
+  httpOnly: false,
+  path: "/",
+  sameSite: "none",
+  secure: true,
+});
     res
       .status(201)
       .json({ message: "User logged in successfully", success: true });
