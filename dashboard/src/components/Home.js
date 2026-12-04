@@ -12,13 +12,12 @@ const Home = () => {
   useEffect(() => {
     const verifyCookie = async () => {
       if (!cookies.token) {
-        window.location.href = "http://localhost:3001/login";
+        window.location.href = `${process.env.REACT_APP_FRONTEND_URL}/login`;
         return;
       }
-
       try {
         const { data } = await axios.post(
-          "http://localhost:3002",
+          `${process.env.REACT_APP_API_URL}`,
           {},
           { withCredentials: true }
         );
@@ -27,20 +26,24 @@ const Home = () => {
           setUsername(user);
         } else {
           removeCookie("token", { path: "/" });
-          window.location.href = "http://localhost:3001/login";
+          window.location.href = `${process.env.REACT_APP_FRONTEND_URL}/login`;
         }
-      } catch (error) {
-        console.error("Verification error:", error);
+      } catch (err) {
+        window.location.href = `${process.env.REACT_APP_FRONTEND_URL}/login`;
       }
     };
-
     verifyCookie();
   }, [cookies, removeCookie]);
 
+  const handleLogout = () => {
+    removeCookie("token", { path: "/" });
+    window.location.href = `${process.env.REACT_APP_FRONTEND_URL}/login`;
+  };
+
   return (
     <>
-      <TopBar username={username} />
-      <Dashboard username={username} />
+      <TopBar />
+      <Dashboard username={username} onLogout={handleLogout} />
     </>
   );
 };
